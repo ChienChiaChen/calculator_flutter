@@ -12,7 +12,15 @@ class CalcState {
   final Operator? lastOp;     // Operator for repeated =
   final bool error;           // Error state (like division by 0)
   final bool isInputting;     // Whether currently inputting a number
-
+  //   class CalcState {
+  //     final String display;    // "123"      ← 主要顯示
+  //     final String hint;       // "123 +"    ← 提示文字
+  //     final Decimal? left;     // 123.0      ← 左運算元
+  //     final Decimal? right;    // null       ← 右運算元
+  //     final Operator? op;      // Operator.add ← 運算符
+  //     final bool error;        // false      ← 錯誤狀態
+  //     final bool isInputting;  // true       ← 是否正在輸入
+  //   }
   const CalcState({
     this.display = '0',
     this.hint = '',

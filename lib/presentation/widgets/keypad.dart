@@ -5,6 +5,47 @@ import '../../domain/calc/operator.dart';
 import 'key_button.dart';
 
 /// Calculator keypad with all buttons
+
+//  Keypad 使用 ConsumerWidget 是因為：
+//
+//   1. 需要 ref: 存取 Riverpod Provider (calcProvider)
+//   2. 讀取 Notifier: 取得 CalcNotifier 來呼叫狀態管理方法
+//   3. 觸發狀態更新: 當使用者按按鈕時，通知 Riverpod 更新計算機狀態
+//   4. Clean Architecture: 按鈕只負責觸發動作，不直接管理狀態
+//
+//   如果 Keypad 不需要存取任何 Provider，就可以用普通的
+//   StatelessWidget。
+
+
+//其他存取 Provider 的方式
+//
+//   方式 1: ConsumerWidget (你的程式碼使用的方式)
+//   方式 2: Consumer (包裝特定 widget)
+//
+//   class Keypad extends StatelessWidget {
+//     Widget build(BuildContext context) {
+//       return Consumer(
+//         builder: (context, ref, child) {
+//           final notifier = ref.read(calcProvider.notifier);
+//           // ...
+//         },
+//       );
+//     }
+//   }
+
+//   方式 3: StatefulWidget + ConsumerStatefulWidget
+//
+//   class Keypad extends ConsumerStatefulWidget {
+//     @override
+//     ConsumerState<Keypad> createState() => _KeypadState();
+//   }
+//
+//   class _KeypadState extends ConsumerState<Keypad> {
+//     Widget build(BuildContext context) {
+//       final notifier = ref.read(calcProvider.notifier);
+//       // ...
+//     }
+//   }
 class Keypad extends ConsumerWidget {
   const Keypad({super.key});
 
@@ -20,6 +61,8 @@ class Keypad extends ConsumerWidget {
           Expanded(
             child: Row(
               children: [
+                //  Expanded 會讓子 widget
+                //  自動填滿剩餘空間，在你的計算機鍵盤中有兩種用法：
                 Expanded(
                   child: KeyButton(
                     label: 'AC',
